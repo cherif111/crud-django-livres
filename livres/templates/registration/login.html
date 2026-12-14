@@ -1,0 +1,22 @@
+{% extends "livres/base.html" %}
+{# Réutilise base.html. Django cherche ce fichier pour la page de connexion. #}
+
+{% block content %}
+<h2>Connexion</h2>
+
+{% if form.errors %}<p class="erreur">Nom d'utilisateur ou mot de passe incorrect.</p>{% endif %}
+{# Message général : on ne dit pas si c'est le nom ou le mot de passe qui est faux (sécurité). #}
+
+<form method="post">
+    {% csrf_token %}
+    {# Protection CSRF. #}
+
+    {{ form.as_p }}
+    {# Champs nom d'utilisateur et mot de passe, fournis par Django. #}
+
+    <button type="submit" class="btn btn-ajouter">Se connecter</button>
+</form>
+
+<p>Pas de compte ? <a href="{% url 'inscription' %}">Créer un compte</a></p>
+{# Lien vers la page d'inscription. #}
+{% endblock %}

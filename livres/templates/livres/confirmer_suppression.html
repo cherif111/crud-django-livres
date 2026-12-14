@@ -1,0 +1,18 @@
+{% extends "livres/base.html" %}
+{# Réutilise base.html. #}
+
+{% block content %}
+<h2>Supprimer le livre</h2>
+
+<p>Voulez-vous vraiment supprimer <strong>{{ object.titre }}</strong> ?</p>
+{# On demande une confirmation avant de supprimer. object = le livre. #}
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-supprimer">Oui, supprimer</button>
+    {# La suppression se fait en POST, jamais par un simple lien (sécurité). #}
+
+    <a class="btn btn-retour" href="{% url 'liste' %}">Annuler</a>
+    {# Annuler : rien n'est supprimé. #}
+</form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "livres/base.html" %}
+{# Réutilise base.html. #}
+
+{% block content %}
+<h2>{{ livre.titre }}</h2>
+{# Titre du livre. #}
+
+<p><strong>Auteur :</strong> {{ livre.auteur }}</p>
+<p><strong>Année :</strong> {{ livre.annee }}</p>
+<p><strong>Genre :</strong> {{ livre.get_genre_display }}</p>
+{# Les informations du livre. #}
+
+<p><strong>Disponible :</strong> {{ livre.disponible|yesno:"Oui,Non" }}</p>
+{# Le filtre yesno transforme True/False en Oui/Non. #}
+
+<p><strong>Ajouté le :</strong> {{ livre.date_ajout|date:"d/m/Y H:i" }}</p>
+{# Le filtre date affiche la date au format français : 10/12/2026 16:20. #}
+
+{% if user.is_staff %}
+<a class="btn btn-modifier" href="{% url 'modifier' livre.pk %}">Modifier</a>
+<a class="btn btn-supprimer" href="{% url 'supprimer' livre.pk %}">Supprimer</a>
+{% endif %}
+{# Boutons réservés à l'admin. #}
+
+<a class="btn btn-retour" href="{% url 'liste' %}">Retour</a>
+{# Retour à la liste : pour tout le monde. #}
+{% endblock %}

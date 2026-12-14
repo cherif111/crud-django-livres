@@ -1,0 +1,54 @@
+{% extends "livres/base.html" %}
+{# Cette page réutilise base.html (en-tête + style). #}
+
+{% block content %}
+{# Début du contenu propre à cette page. #}
+
+<h2>Liste des livres</h2>
+
+{% if user.is_staff %}
+<p><a class="btn btn-ajouter" href="{% url 'ajouter' %}">+ Ajouter un livre</a></p>
+{% endif %}
+{# Le bouton Ajouter est visible seulement pour l'admin. #}
+
+{% if livres %}
+{# S'il y a des livres, on affiche le tableau. #}
+<table>
+    <tr><th>Titre</th><th>Auteur</th><th>Année</th><th>Genre</th><th>Disponible</th><th>Actions</th></tr>
+    {# Ligne des titres de colonnes. #}
+
+    {% for livre in livres %}
+    {# Boucle : une ligne du tableau pour chaque livre. #}
+    <tr>
+        <td>{{ livre.titre }}</td>
+        <td>{{ livre.auteur }}</td>
+        <td>{{ livre.annee }}</td>
+        {# {{ ... }} affiche la valeur d'un champ du livre. #}
+
+        <td>{{ livre.get_genre_display }}</td>
+        {# get_genre_display affiche "Roman" au lieu de "roman". #}
+
+        <td>{% if livre.disponible %}<span class="oui">Oui</span>{% else %}<span class="non">Non</span>{% endif %}</td>
+        {# Oui en vert si disponible, Non en rouge sinon. #}
+
+        <td>
+            <a class="btn btn-voir" href="{% url 'detail' livre.pk %}">Voir</a>
+            {# Bouton Voir : visible pour tout le monde. livre.pk = identifiant du livre. #}
+
+            {% if user.is_staff %}
+            <a class="btn btn-modifier" href="{% url 'modifier' livre.pk %}">Modifier</a>
+            <a class="btn btn-supprimer" href="{% url 'supprimer' livre.pk %}">Supprimer</a>
+            {% endif %}
+            {# Modifier et Supprimer : visibles seulement pour l'admin. #}
+        </td>
+    </tr>
+    {% endfor %}
+    {# Fin de la boucle. #}
+</table>
+{% else %}
+<p>Aucun livre pour le moment.</p>
+{# Message affiché si la liste est vide. #}
+{% endif %}
+
+{% endblock %}
+{# Fin du contenu de la page. #}

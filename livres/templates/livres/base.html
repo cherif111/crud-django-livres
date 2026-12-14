@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+{# Page HTML en français. #}
+<head>
+    <meta charset="UTF-8">
+    {# Encodage UTF-8 : pour afficher les accents. #}
+    <title>Bibliothèque - CRUD Django</title>
+    {# Titre affiché dans l'onglet du navigateur. #}
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; }
+        header { background: #2c3e50; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: white; text-decoration: none; }
+        .container { max-width: 900px; margin: 30px auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #ecf0f1; }
+        .btn { display: inline-block; padding: 6px 12px; border-radius: 4px; text-decoration: none; color: white; border: none; cursor: pointer; font-size: 14px; }
+        .btn-ajouter { background: #27ae60; }
+        .btn-voir { background: #3498db; }
+        .btn-modifier { background: #f39c12; }
+        .btn-supprimer { background: #e74c3c; }
+        .btn-retour { background: #7f8c8d; }
+        form p { margin: 12px 0; }
+        form input[type=text], form input[type=password], form input[type=number], form select { width: 100%; padding: 8px; box-sizing: border-box; }
+        .oui { color: #27ae60; font-weight: bold; }
+        .non { color: #e74c3c; font-weight: bold; }
+        .user-info { font-size: 14px; }
+        .role { background: #f39c12; padding: 3px 8px; border-radius: 4px; margin: 0 8px; }
+        .role-user { background: #3498db; }
+        .lien-logout { background: none; border: 1px solid white; color: white; padding: 4px 10px; border-radius: 4px; cursor: pointer; }
+        .erreur { color: #e74c3c; }
+    </style>
+    {# CSS : le style de tout le site (couleurs, tableau, boutons, badges de rôle). #}
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'liste' %}">📚 Ma Bibliothèque</a></h1>
+        {# Titre du site. {% url 'liste' %} = adresse de la route nommée "liste". #}
+
+        {% if user.is_authenticated %}
+        {# On affiche cette partie seulement si l'utilisateur est connecté. #}
+        <div class="user-info">
+            {{ user.username }}
+            {# Nom de l'utilisateur connecté. #}
+
+            {% if user.is_staff %}<span class="role">Admin</span>{% else %}<span class="role role-user">Utilisateur</span>{% endif %}
+            {# Badge du rôle : orange "Admin" si is_staff, sinon bleu "Utilisateur". #}
+
+            <form method="post" action="{% url 'logout' %}" style="display:inline">
+                {% csrf_token %}
+                <button type="submit" class="lien-logout">Déconnexion</button>
+            </form>
+            {# Bouton Déconnexion. Formulaire en POST + jeton CSRF pour la sécurité. #}
+        </div>
+        {% endif %}
+    </header>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+        {# Zone remplie par chaque page qui fait {% extends "livres/base.html" %}. #}
+    </div>
+</body>
+</html>

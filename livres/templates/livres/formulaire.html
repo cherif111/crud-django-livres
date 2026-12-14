@@ -1,0 +1,23 @@
+{% extends "livres/base.html" %}
+{# Réutilise base.html. #}
+
+{% block content %}
+<h2>{% if object %}Modifier le livre{% else %}Ajouter un livre{% endif %}</h2>
+{# Même page pour ajouter et modifier. #}
+{# "object" existe seulement en modification (le livre à modifier). #}
+
+<form method="post">
+    {# POST : on envoie des données au serveur. #}
+
+    {% csrf_token %}
+    {# Jeton de sécurité contre les attaques CSRF. Obligatoire en POST. #}
+
+    {{ form.as_p }}
+    {# Django affiche tous les champs du formulaire, chacun dans un <p>. #}
+    {# Il affiche aussi les messages d'erreur (ex : champ obligatoire). #}
+
+    <button type="submit" class="btn btn-ajouter">Enregistrer</button>
+    <a class="btn btn-retour" href="{% url 'liste' %}">Annuler</a>
+    {# Enregistrer envoie le formulaire. Annuler revient à la liste. #}
+</form>
+{% endblock %}
